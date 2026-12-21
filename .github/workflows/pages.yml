@@ -1,0 +1,19 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  pages:
+    uses: kreier/status-api/.github/workflows/legacy-pages-with-status.yml@main
+    with:
+      source_path: '.'
+      use_jekyll: true
